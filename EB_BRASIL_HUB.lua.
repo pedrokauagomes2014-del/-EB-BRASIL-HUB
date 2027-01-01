@@ -2,7 +2,7 @@
 -- EB BRASIL HUB
 -- Carregador principal V1
 
-local BASE_URL = "https://raw.githubusercontent.com/SEU_USUARIO/EB-BRASIL-HUB/main/"
+local BASE_URL = "https://raw.githubusercontent.com/pedrokauagomes2014-del/EB-BRASIL-HUB/main/"
 
 local function carregarArquivo(caminho)
     local sucesso, resultado = pcall(function()
