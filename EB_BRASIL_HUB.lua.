@@ -1,0 +1,32 @@
+
+-- EB BRASIL HUB
+-- Carregador principal V1
+
+local BASE_URL = "https://raw.githubusercontent.com/SEU_USUARIO/EB-BRASIL-HUB/main/"
+
+local function carregarArquivo(caminho)
+    local sucesso, resultado = pcall(function()
+        return game:HttpGet(BASE_URL .. caminho)
+    end)
+
+    if not sucesso then
+        warn("Erro ao baixar: " .. caminho)
+        return
+    end
+
+    local executar, erro = loadstring(resultado)
+
+    if not executar then
+        warn("Erro no código: " .. tostring(erro))
+        return
+    end
+
+    local ok, erroExecucao = pcall(executar)
+
+    if not ok then
+        warn("Erro ao executar: " .. tostring(erroExecucao))
+    end
+end
+
+carregarArquivo("CLIENTE/EB_CLIENT.lua")
+carregarArquivo("ADMIN/EB_ADMIN.lua")
